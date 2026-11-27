@@ -1,0 +1,7 @@
+.verification/
+node_modules/
+out/
+out1/
+out2/
+*.log
+.DS_Store

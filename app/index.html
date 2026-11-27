@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f3b">
+  <meta name="description" content="Explore Indonesia through sourced statistics on people, the economy, and everyday life. An independent data atlas.">
+  <title>STATISTIKA — Indonesia in Numbers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to statistics</a>
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <a class="brand" href="#home" aria-label="Statistika dashboard">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>STATISTIKA<span class="brand-dot">.</span></strong><small>INDONESIA IN NUMBERS</small></span>
+    </a>
+    <div class="country-label"><span class="flag" aria-hidden="true"></span> INDONESIA <span>IDN</span></div>
+    <p class="nav-caption">THE NATIONAL PICTURE</p>
+    <nav id="navigation"></nav>
+    <div class="rail-bottom">
+      <div class="rail-note"><span class="status-dot"></span> A little context. A clearer picture.<p>Independent perspectives on the numbers that shape Indonesia.</p></div>
+      <button class="rail-source" data-open-sources><span aria-hidden="true">ⓘ</span> Sources & methodology <span aria-hidden="true">↗</span></button>
+      <p class="rail-edition">THE DATA ATLAS <span>EDITION 2026</span></p>
+    </div>
+  </aside>
+  <button class="nav-backdrop" id="nav-backdrop" aria-label="Close navigation" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><span class="topbar-title">Explore the data</span><span class="topbar-divider"></span><span class="topbar-subtitle">A nation, in perspective.</span></div>
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon" aria-hidden="true"></span>
+        <label class="sr-only" for="indicator-search">Search all indicators</label>
+        <input id="indicator-search" type="search" placeholder="Find an indicator…" autocomplete="off" aria-expanded="false" aria-controls="search-results" aria-keyshortcuts="Control+k Meta+k">
+        <kbd aria-hidden="true">⌘ K</kbd>
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="site-footer"><span><strong>STATISTIKA.</strong> Public numbers. Shared understanding.</span><button data-open-sources>Sources & notes <span aria-hidden="true">↗</span></button></footer>
+  </div>
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-heading"><div><span class="eyebrow">BEHIND THE NUMBERS</span><h2 id="sources-title">Sources & methodology</h2></div><button id="close-sources" class="icon-button" aria-label="Close sources">×</button></div>
+    <div id="sources-content"></div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to explore the locally stored charts and indicators.</p></noscript>
+</body>
+</html>
