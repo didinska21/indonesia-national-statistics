@@ -13,6 +13,10 @@ assert.ok(dossierBytes.length <= 1572864, 'dossier ≤ 1.5 MiB');
 const dossier = JSON.parse(dossierBytes.toString('utf8'));
 assert.ok(dossier && typeof dossier === 'object', 'dossier parses as an object');
 assert.ok(dossierBytes.equals(Buffer.from(buildDossier(output, limits))), 'dossier matches the unchanged kit library');
+assert.deepEqual((await readdir(output)).sort(), ['app', 'dossier.json', 'screenshots'], 'output contains only the deliverable');
+const loadBlock = dossier.text.split('## Sources')[0];
+assert.ok(!loadBlock.includes('not in app/:'), 'all static file references resolve locally');
+const loadSummary = loadBlock.split('\n').find(line => line.startsWith('Totals:'));
 
 const screenshots = [];
 const names = (await readdir(join(output, 'screenshots'))).sort();
@@ -53,4 +57,4 @@ await inspect(join(output, 'app'));
 assert.ok(entries <= 993 && bytes <= 16777216, 'app within entry and size limits');
 assert.deepEqual(externalUrls, [], 'app has no external URLs');
 assert.ok(tree, 'kit app inventory accepts the application');
-console.log(JSON.stringify({ output, app: { entries, bytes }, dossier: { bytes: dossierBytes.length, sha256: createHash('sha256').update(dossierBytes).digest('hex'), matchesLibrary: true, parses: true }, screenshots, externalUrls }, null, 2));
+console.log(JSON.stringify({ output, app: { entries, bytes, loadSummary }, dossier: { bytes: dossierBytes.length, sha256: createHash('sha256').update(dossierBytes).digest('hex'), matchesLibrary: true, parses: true }, screenshots, externalUrls }, null, 2));

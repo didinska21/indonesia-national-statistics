@@ -190,6 +190,10 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('main').evaluate(element => document.activeElement === element), true);
   checks.push('unknown route fallback and brand home link');
+  await page.goto(`${origin}/#main`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('main[data-route="home"]');
+  assert.equal(await page.locator('main h1').count(), 1);
+  checks.push('direct skip-link hash renders a complete dashboard');
 
   // Capture only live browser viewports. No image post-processing is performed.
   for (const [route, filename] of [['home', '01-cover-dashboard.png'], ['economy', '02-economy.png'], ['regions', '03-regions.png']]) {

@@ -25,8 +25,8 @@ export function initializeRouter(onNavigate) {
   const main = document.querySelector('main');
   let revision = 0;
   async function navigate() {
-    if (location.hash === '#main') { main.focus(); return; }
-    let route = location.hash.slice(1).split('?')[0] || 'home';
+    if (location.hash === '#main' && main.dataset.route) { main.focus(); return; }
+    let route = location.hash === '#main' ? 'home' : location.hash.slice(1).split('?')[0] || 'home';
     if (!routes.some(([id]) => route === id)) { route = 'home'; history.replaceState(null, '', '#home'); }
     const request = ++revision;
     const module = route === 'home' ? { render: renderHome } : await loaders[route]();
