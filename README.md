@@ -80,10 +80,10 @@ Each output directory must be fresh or empty. `main.ts` validates the source tre
 
 The included interaction checker starts the local server and drives an existing Chromium installation through Playwright. The final run passed **126 checks** with zero browser errors, missing files, external requests or page overflow at both viewport sizes. It covers every navigation route and topic link, all year values and tabs, every indicator search result, regional search/sort/reset, data tables, source dialogs, keyboard controls, phone layouts, and direct loading of the skip-link hash. Its local report goes under ignored `.verification/`.
 
-To rerun it, point to an **already installed** Playwright module and Chromium binary:
+To rerun it, point to an **already installed** Playwright module and Chromium binary
+(the checker imports `playwright-core` from the repository's `node_modules/`):
 
 ```sh
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core/index.mjs \
 CHROMIUM_PATH=/absolute/path/to/chrome \
 node tools/browser-check.mjs
 ```

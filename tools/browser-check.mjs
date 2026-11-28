@@ -2,14 +2,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { chromium } from 'playwright-core';
 import { indicators } from '../app/indicator-catalog.js';
 import { provinces } from '../app/data-provinces.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const moduleName = process.env.PLAYWRIGHT_MODULE;
-const { chromium } = await import(moduleName ? pathToFileURL(moduleName).href : 'playwright-core');
 const capture = process.argv.includes('--capture');
 const origin = 'http://127.0.0.1:4173';
 const errors = [], externalRequests = [], failedRequests = [], checks = [];
